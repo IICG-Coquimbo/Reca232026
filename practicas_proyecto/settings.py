@@ -65,13 +65,13 @@ WSGI_APPLICATION = "practicas_proyecto.wsgi.application"
 # a PostgreSQL (leyendo los datos del .env) siguiendo la guia de la prueba.
 import os
 DATABASES = {
-"default": {
-"ENGINE": "django.db.backends.postgresql",
-"NAME": os.environ["POSTGRES_DB"],
-"USER": os.environ["POSTGRES_USER"],
-"PASSWORD": os.environ["POSTGRES_PASSWORD"],
-"HOST": os.environ.get("POSTGRES_HOST", "db"),
-"PORT": os.environ.get("POSTGRES_PORT", "5432"),
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ["POSTGRES_DB"],
+        "USER": os.environ["POSTGRES_USER"],
+        "PASSWORD": os.environ["POSTGRES_PASSWORD"],
+        "HOST": os.environ.get("POSTGRES_HOST", "db"),
+        "PORT": os.environ.get("POSTGRES_PORT", "5432"),
     }
 }
 AUTH_PASSWORD_VALIDATORS = [

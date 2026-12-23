@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Bitácora - Practicas IICG{% endblock %}
+{% block content %}
+<div class="row mb-3">
+  <div class="col-12">
+    <h2>Bitácora de práctica</h2>
+    {% if perms.practicas.add_practica %}
+    <a href="{% url 'practicas:bitacora_create' %}" class="btn btn-primary btn-sm float-end">Nueva bitácora</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Práctica</th>
+        <th>Semana</th>
+        <th>Fecha inicio</th>
+        <th>Horas</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in bitacoras %}
+      <tr>
+        <td>{{ b.practica }}</td>
+        <td>{{ b.semana }}</td>
+        <td>{{ b.fecha_inicio_semana|date:"d-m-Y" }}</td>
+        <td>{{ b.horas }}</td>
+        <td>
+          {% if perms.practicas.change_practica %}
+          <a href="{% url 'practicas:bitacora_update' b.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No hay bitácoras registradas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

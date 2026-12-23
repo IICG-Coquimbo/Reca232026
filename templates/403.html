@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}403 - Sin permiso - Practicas IICG{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 text-center py-5">
+    <h1 class="text-danger">403</h1>
+    <p class="lead">No tienes permiso para ver esta pagina</p>
+    <a href="{% url 'inicio' as url_inicio %}{% if url_inicio %}{{ url_inicio }}{% endif %}" class="btn btn-primary">Volver al inicio</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Inicio - Practicas IICG{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <h2>Hola, {{ user.get_username }}</h2>
+    <p>Rol: {{ rol }}</p>
+  </div>
+</div>
+
+<h3 class="mt-4">Modulos disponibles</h3>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+  {% for m in modulos %}
+    {% url m.url_name as url_modulo %}
+    {% if url_modulo %}
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ m.nombre }}</h5>
+          <a href="{{ url_modulo }}" class="btn btn-primary">Ir</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  {% empty %}
+    <div class="col-12">
+      <p>Aun no hay modulos disponibles</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

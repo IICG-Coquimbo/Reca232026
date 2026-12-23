@@ -6,6 +6,8 @@ Los datos secretos se leen del archivo .env
 import os
 from pathlib import Path
 
+from django.contrib.messages import constants as messages
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ["SECRET_KEY"]
@@ -51,6 +53,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "apps.notificaciones.context_processors.notificaciones",
             ],
         },
     },
@@ -60,6 +63,7 @@ WSGI_APPLICATION = "practicas_proyecto.wsgi.application"
 
 # Base de datos: el proyecto parte con SQLite. El estudiante la cambia
 # a PostgreSQL (leyendo los datos del .env) siguiendo la guia de la prueba.
+import os
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -70,7 +74,6 @@ DATABASES = {
         "PORT": os.environ.get("POSTGRES_PORT", "5432"),
     }
 }
-
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -78,12 +81,14 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-LANGUAGE_CODE = "es-cl"
+LANGUAGE_CODE = "es"
 TIME_ZONE = "America/Santiago"
+
+MESSAGE_TAGS = {messages.ERROR: "danger"}
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
@@ -92,7 +97,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-LOGIN_URL = "/login/"
+LOGIN_URL = "/cuentas/login/"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 

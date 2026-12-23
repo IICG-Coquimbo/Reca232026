@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Mi práctica - Practicas IICG{% endblock %}
+{% block content %}
+{% if practica %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h2>Mi práctica</h2>
+    <p>
+      <strong>Estudiante:</strong> {{ practica.estudiante.get_full_name|default:practica.estudiante.username }}<br>
+      <strong>Empresa:</strong> {{ practica.empresa.nombre }}<br>
+      <strong>Supervisor:</strong> {{ practica.supervisor.nombre }}<br>
+      <strong>Proceso:</strong> {{ practica.proceso.nombre }}<br>
+      <strong>Estado:</strong> <span class="badge bg-primary">{{ practica.get_estado_display }}</span><br>
+      <strong>Modalidad:</strong> {{ practica.get_modalidad_display }}<br>
+      {% if practica.fecha_inicio %}<strong>Fecha de inicio:</strong> {{ practica.fecha_inicio|date:"d-m-Y" }}<br>{% endif %}
+      {% if practica.fecha_termino %}<strong>Fecha de término:</strong> {{ practica.fecha_termino|date:"d-m-Y" }}<br>{% endif %}
+      {% if practica.total_horas %}<strong>Total de horas:</strong> {{ practica.total_horas }}<br>{% endif %}
+      {% if practica.docente %}<strong>Docente asignado:</strong> {{ practica.docente.get_full_name|default:practica.docente.username }}{% endif %}
+    </p>
+  </div>
+</div>
+
+<h3 class="mb-3">Documentos</h3>
+<div class="table-responsive">
+  <table class="table table-sm">
+    <thead>
+      <tr>
+        <th>Tipo</th>
+        <th>Versión</th>
+        <th>Subido por</th>
+        <th>Fecha</th>
+        <th>Descargar</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for doc in documentos %}
+      <tr>
+        <td>{{ doc.get_tipo_display }}</td>
+        <td>{{ doc.version }}</td>
+        <td>{{ doc.subido_por.get_full_name|default:doc.subido_por.username }}</td>
+        <td>{{ doc.fecha|date:"d-m-Y" }}</td>
+        <td>
+          <a href="{% url 'practicas:documento_descargar' doc.pk %}" class="btn btn-sm btn-outline-primary">Descargar</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No hay documentos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h3 class="mb-3 mt-4">Bitácora</h3>
+<div class="table-responsive">
+  <table class="table table-sm">
+    <thead>
+      <tr>
+        <th>Semana</th>
+        <th>Fecha inicio</th>
+        <th>Horas</th>
+        <th>Actividades</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in bitacoras %}
+      <tr>
+        <td>{{ b.semana }}</td>
+        <td>{{ b.fecha_inicio_semana|date:"d-m-Y" }}</td>
+        <td>{{ b.horas }}</td>
+        <td>{{ b.actividades|truncatewords:10 }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">No hay bitácoras registradas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h3 class="mb-3 mt-4">Historial de etapas</h3>
+<div class="table-responsive">
+  <table class="table table-sm">
+    <thead>
+      <tr>
+        <th>Estado</th>
+        <th>Comentario</th>
+        <th>Fecha</th>
+        <th>Usuario</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in historial %}
+      <tr>
+        <td>{{ h.get_estado_display }}</td>
+        <td>{{ h.comentario }}</td>
+        <td>{{ h.fecha|date:"d-m-Y" }}</td>
+        <td>{{ h.usuario.get_full_name|default:h.usuario.username }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">Sin historial.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if perms.practicas.change_practica %}
+<div class="mt-4">
+  <a href="{% url 'practicas:practica_editar' practica.pk %}" class="btn btn-primary">Editar práctica</a>
+  {% if perms.practicas.add_practica %}
+  <a href="{% url 'practicas:formulario_importar' %}" class="btn btn-outline-primary">Importar formulario</a>
+  {% endif %}
+  <a href="{% url 'practicas:plan_importar' practica.pk %}" class="btn btn-outline-primary">Importar plan</a>
+  <a href="{% url 'practicas:documento_subir' practica.pk %}" class="btn btn-outline-primary">Subir documento</a>
+  <a href="{% url 'practicas:postulacion_enviar' practica.pk %}" class="btn btn-outline-primary">Enviar postulación</a>
+  <a href="{% url 'practicas:termino_notificar' practica.pk %}" class="btn btn-outline-primary">Notificar término</a>
+  <a href="{% url 'practicas:informe_entregar' practica.pk %}" class="btn btn-outline-primary">Entregar informe</a>
+  </div>
+{% endif %}
+
+{% else %}
+<div class="row justify-content-center">
+  <div class="col-md-6 text-center py-5">
+    <h2>No tienes una práctica registrada</h2>
+    <p class="text-muted">Aún no has iniciado una práctica.</p>
+    {% if perms.practicas.add_practica %}
+    <a href="{% url 'practicas:formulario_importar' %}" class="btn btn-primary">Importar formulario y comenzar</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

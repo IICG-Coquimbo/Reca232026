@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Informes - Practicas IICG{% endblock %}
+{% block content %}
+<div class="row mb-3">
+  <div class="col-12">
+    <h2>Informes para evaluar</h2>
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Estudiante</th>
+        <th>Empresa</th>
+        <th>Estado</th>
+        <th>Entrega</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in practicas %}
+      <tr>
+        <td>{{ p.estudiante.get_full_name|default:p.estudiante.username }}</td>
+        <td>{{ p.empresa.nombre }}</td>
+        <td><span class="badge bg-primary">{{ p.get_estado_display }}</span></td>
+        <td>{% if p.fecha_entrega_informe %}{{ p.fecha_entrega_informe|date:"d-m-Y" }}{% else %}—{% endif %}</td>
+        <td>
+          {% url 'practicas:docente_asignar' p.pk as url_asignar %}
+          {% if perms.practicas.asignar_docente and url_asignar %}
+          <a href="{{ url_asignar }}" class="btn btn-sm btn-outline-primary">Asignar docente</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No hay informes para evaluar.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

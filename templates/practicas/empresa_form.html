@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Editar empresa y supervisor - Practicas IICG{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Empresa y supervisor de la práctica</h5>
+      </div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {% include "parciales/form_campos.html" %}
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+          <a href="{% url 'practicas:practica_detail' %}" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

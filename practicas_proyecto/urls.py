@@ -1,9 +1,12 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, re_path
+
+from apps.inicio.views import HomeView
 
 urlpatterns = [
+    re_path(r"^$", HomeView.as_view(), name="inicio"),
     path("admin/", admin.site.urls),
 ]
 

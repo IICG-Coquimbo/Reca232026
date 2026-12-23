@@ -1,0 +1,62 @@
+:root {
+  --color-primario: #1F4E79;
+  --color-secundario: #12304D;
+  --color-acento: #E8A33D;
+  --color-fondo: #F4F7FA;
+  --color-texto: #1F2933;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.navbar-practicas {
+  background-color: var(--color-primario);
+}
+
+.footer-practicas {
+  background-color: var(--color-secundario);
+}
+
+.logo-navbar {
+  height: 40px;
+  width: auto;
+}
+
+.badge-acento {
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+}
+
+.card-modulo {
+  border-top: 4px solid var(--color-acento);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--color-primario);
+  --bs-btn-border-color: var(--color-primario);
+  --bs-btn-hover-bg: var(--color-secundario);
+  --bs-btn-hover-border-color: var(--color-secundario);
+  --bs-btn-active-bg: var(--color-secundario);
+  --bs-btn-active-border-color: var(--color-secundario);
+  --bs-btn-disabled-bg: var(--color-primario);
+  --bs-btn-disabled-border-color: var(--color-primario);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-primario);
+  --bs-btn-border-color: var(--color-primario);
+  --bs-btn-hover-bg: var(--color-primario);
+  --bs-btn-hover-border-color: var(--color-primario);
+  --bs-btn-active-bg: var(--color-secundario);
+  --bs-btn-active-border-color: var(--color-secundario);
+  --bs-btn-disabled-color: var(--color-primario);
+  --bs-btn-disabled-border-color: var(--color-primario);
+}
+
+.alert-warning {
+  --bs-alert-color: var(--color-texto);
+  --bs-alert-bg: var(--color-acento);
+  --bs-alert-border-color: var(--color-acento);
+}

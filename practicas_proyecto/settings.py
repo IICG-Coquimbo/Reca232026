@@ -6,6 +6,8 @@ Los datos secretos se leen del archivo .env
 import os
 from pathlib import Path
 
+from django.contrib.messages import constants as messages
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ["SECRET_KEY"]
@@ -85,6 +87,8 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+MESSAGE_TAGS = {messages.ERROR: "danger"}
 
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"

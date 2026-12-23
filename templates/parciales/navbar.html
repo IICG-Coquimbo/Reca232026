@@ -1,0 +1,126 @@
+{% load static %}
+{% url 'inicio' as url_inicio %}
+{% url 'practicas:practica_detail' as url_mi_practica %}
+{% url 'practicas:bitacora_list' as url_bitacora %}
+{% url 'practicas:postulacion_list' as url_postulaciones %}
+{% url 'practicas:cierre_list' as url_cierre %}
+{% url 'evaluaciones:rubrica_list' as url_rubricas %}
+{% url 'practicas:informe_list' as url_informes %}
+{% url 'evaluaciones:evaluacion_list' as url_mis_evaluaciones %}
+{% url 'reportes:reporte_panel' as url_reportes %}
+{% url 'notificaciones:notificacion_list' as url_notificaciones %}
+{% url 'cuentas:login' as url_login %}
+{% url 'cuentas:logout' as url_logout %}
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-practicas">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_inicio }}">
+      <img src="{% static 'img/logo.svg' %}" alt="Logo" class="logo-navbar">
+      <span>Practicas IICG</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        {% if url_inicio %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_inicio }}">Inicio</a>
+          </li>
+        {% endif %}
+
+        {% if url_mi_practica and perms.practicas.add_practica %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_mi_practica }}">Mi practica</a>
+          </li>
+        {% endif %}
+
+        {% if url_bitacora and perms.practicas.add_practica %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_bitacora }}">Bitacora</a>
+          </li>
+        {% endif %}
+
+        {% if url_postulaciones %}
+          {% if perms.practicas.recibir_practica or perms.practicas.resolver_practica %}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_postulaciones }}">Postulaciones</a>
+            </li>
+          {% endif %}
+        {% endif %}
+
+        {% if url_cierre and perms.practicas.gestionar_cierre %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_cierre }}">Cierre</a>
+          </li>
+        {% endif %}
+
+        {% if url_rubricas and perms.practicas.gestionar_rubrica %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_rubricas }}">Rubricas</a>
+          </li>
+        {% endif %}
+
+        {% if url_informes and perms.practicas.asignar_docente %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_informes }}">Informes</a>
+          </li>
+        {% endif %}
+
+        {% if url_mis_evaluaciones and perms.practicas.evaluar_informe %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_mis_evaluaciones }}">Mis evaluaciones</a>
+          </li>
+        {% endif %}
+
+        {% if url_reportes and perms.practicas.ver_reportes %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_reportes }}">Reportes</a>
+          </li>
+        {% endif %}
+
+        {% if url_notificaciones and perms.notificaciones.view_notificacion %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_notificaciones }}">Notificaciones</a>
+          </li>
+        {% endif %}
+
+        {% if user.is_staff %}
+          {% url 'admin:index' as url_admin %}
+          {% if url_admin %}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_admin }}">Administracion</a>
+            </li>
+          {% endif %}
+        {% endif %}
+      </ul>
+
+      <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2">
+        {% if notificaciones_sin_leer and notificaciones_sin_leer > 0 and url_notificaciones %}
+          <a class="nav-link text-white" href="{{ url_notificaciones }}">
+            Notificaciones
+            <span class="badge rounded-pill badge-acento">{{ notificaciones_sin_leer }}</span>
+          </a>
+        {% endif %}
+
+        <div class="d-flex align-items-center gap-2">
+          {% if user.is_authenticated %}
+            <span class="text-white small">{{ user.username }}</span>
+            {% if url_logout %}
+              <form method="post" action="{{ url_logout }}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-light btn-sm">Salir</button>
+              </form>
+            {% endif %}
+          {% else %}
+            {% if url_login %}
+              <a class="btn btn-outline-light btn-sm" href="{{ url_login }}">Iniciar sesion</a>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

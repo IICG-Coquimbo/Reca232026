@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Practicas IICG{% endblock %}
+
+{% block content %}
+{% url 'practicas:practica_detail' as url_practica %}
+{% url 'practicas:bitacora_list' as url_bitacora %}
+{% url 'practicas:postulacion_list' as url_postulaciones %}
+{% url 'practicas:cierre_list' as url_cierre %}
+{% url 'evaluaciones:rubrica_list' as url_rubricas %}
+{% url 'practicas:informe_list' as url_informes %}
+{% url 'evaluaciones:evaluacion_list' as url_evaluaciones %}
+{% url 'reportes:reporte_panel' as url_reportes %}
+{% url 'notificaciones:notificacion_list' as url_notificaciones %}
+{% url 'admin:index' as url_admin %}
+
+<div class="mb-4">
+  <h1 class="h3">Hola, {{ user.get_full_name|default:user.username }}</h1>
+  <p class="text-muted mb-0">
+    Rol:
+    {% for grupo in user.groups.all %}{{ grupo.name }}{% if not forloop.last %}, {% endif %}{% empty %}Sin rol{% endfor %}
+  </p>
+</div>
+
+{% if perms.practicas.add_practica or perms.practicas.recibir_practica or perms.practicas.resolver_practica or perms.practicas.gestionar_cierre or perms.practicas.gestionar_rubrica or perms.practicas.asignar_docente or perms.practicas.evaluar_informe or perms.practicas.ver_reportes or perms.notificaciones.view_notificacion or user.is_staff %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+  {% if url_practica and perms.practicas.add_practica %}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5 card-title">Mi practica</h2>
+        <a class="btn btn-primary mt-auto align-self-start" href="{{ url_practica }}">Ir</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if url_bitacora and perms.practicas.add_practica %}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5 card-title">Bitacora</h2>
+        <a class="btn btn-primary mt-auto align-self-start" href="{{ url_bitacora }}">Ir</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if url_postulaciones %}
+    {% if perms.practicas.recibir_practica or perms.practicas.resolver_practica %}
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Postulaciones</h2>
+          <a class="btn btn-primary mt-auto align-self-start" href="{{ url_postulaciones }}">Ir</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  {% endif %}
+
+  {% if url_cierre and perms.practicas.gestionar_cierre %}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5 card-title">Cierre</h2>
+        <a class="btn btn-primary mt-auto align-self-start" href="{{ url_cierre }}">Ir</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if url_rubricas and perms.practicas.gestionar_rubrica %}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5 card-title">Rubricas</h2>
+        <a class="btn btn-primary mt-auto align-self-start" href="{{ url_rubricas }}">Ir</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if url_informes and perms.practicas.asignar_docente %}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5 card-title">Informes</h2>
+        <a class="btn btn-primary mt-auto align-self-start" href="{{ url_informes }}">Ir</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if url_evaluaciones and perms.practicas.evaluar_informe %}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5 card-title">Mis evaluaciones</h2>
+        <a class="btn btn-primary mt-auto align-self-start" href="{{ url_evaluaciones }}">Ir</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if url_reportes and perms.practicas.ver_reportes %}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5 card-title">Reportes</h2>
+        <a class="btn btn-primary mt-auto align-self-start" href="{{ url_reportes }}">Ir</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if url_notificaciones and perms.notificaciones.view_notificacion %}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5 card-title">Notificaciones</h2>
+        <a class="btn btn-primary mt-auto align-self-start" href="{{ url_notificaciones }}">Ir</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if url_admin and user.is_staff %}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5 card-title">Administracion</h2>
+        <a class="btn btn-primary mt-auto align-self-start" href="{{ url_admin }}">Ir</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% else %}
+<p>Aun no hay modulos disponibles.</p>
+{% endif %}
+{% endblock %}

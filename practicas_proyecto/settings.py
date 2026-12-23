@@ -1,4 +1,4 @@
-"""Configuracion del proyecto Practicas IICG.
+﻿"""Configuracion del proyecto Practicas IICG.
 
 Los datos secretos se leen del archivo .env
 (variables de entorno). Nunca escribas claves en este archivo.
@@ -62,8 +62,12 @@ WSGI_APPLICATION = "practicas_proyecto.wsgi.application"
 # a PostgreSQL (leyendo los datos del .env) siguiendo la guia de la prueba.
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ["POSTGRES_DB"],
+        "USER": os.environ["POSTGRES_USER"],
+        "PASSWORD": os.environ["POSTGRES_PASSWORD"],
+        "HOST": os.environ.get("POSTGRES_HOST", "db"),
+        "PORT": os.environ.get("POSTGRES_PORT", "5432"),
     }
 }
 
@@ -105,3 +109,4 @@ else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "practicas@iicg.local")
 SITE_URL = os.environ.get("SITE_URL", "http://localhost:8000")
+

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="error-page">
+    <h1>403 - Prohibido</h1>
+    <p>No tiene permisos para acceder a esta página.</p>
+    <a href="{% url 'inicio' %}">Volver al inicio</a>
+</div>
+{% endblock %}

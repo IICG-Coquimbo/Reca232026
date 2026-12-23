@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Practicas IICG{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <nav class="menu">
+            <div class="logo">
+                <img src="{% static 'img/logo.svg' %}" alt="Logo IICG">
+            </div>
+            <ul>
+                <li><a href="{% url 'inicio' %}">Inicio</a></li>
+            </ul>
+            {% if user.is_authenticated %}
+            <ul>
+                <li><a href="{% url 'inicio' %}">Volver al inicio</a></li>
+            </ul>
+            {% else %}
+            <ul>
+                <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
+            </ul>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="contenido">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="pie">
+        <p>&copy; 2024 Practicas IICG. Todos los derechos reservados.</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

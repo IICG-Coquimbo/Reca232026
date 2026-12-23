@@ -1,0 +1,48 @@
+:root {
+  --color-primario: #1F4E79;
+  --color-secundario: #12304D;
+  --color-acento: #E8A33D;
+  --color-fondo: #F4F7FA;
+  --color-texto: #1F2933;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+main {
+  padding-bottom: 3rem;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+a:hover {
+  color: var(--color-secundario);
+}
+
+.navbar {
+  background-color: var(--color-primario);
+}
+
+footer {
+  background-color: var(--color-secundario);
+  color: white;
+}
+
+.btn-primary {
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--color-secundario);
+  border-color: var(--color-secundario);
+}
+
+.card {
+  border-color: var(--color-primario);
+}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Practicas IICG{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-1">Hola, {{ user.get_username }}</h1>
+{% if user.groups.first %}
+<p class="text-muted">Rol: {{ user.groups.first.name }}</p>
+{% endif %}
+
+{% url 'practicas:practica_detail' as url_mipractica %}
+{% url 'practicas:bitacora_list' as url_bitacora %}
+{% url 'practicas:postulacion_list' as url_postulaciones %}
+{% url 'practicas:cierre_list' as url_cierre %}
+{% url 'practicas:rubrica_list' as url_rubricas %}
+{% url 'practicas:informe_list' as url_informes %}
+{% url 'practicas:evaluacion_list' as url_evaluaciones %}
+{% url 'practicas:reporte_panel' as url_reportes %}
+{% url 'notificaciones:notificacion_list' as url_notificaciones %}
+{% url 'admin:index' as url_admin %}
+
+{% if url_mipractica and perms.practicas.add_practica or url_bitacora and perms.practicas.add_practica or url_postulaciones and perms.practicas.recibir_practica or url_postulaciones and perms.practicas.resolver_practica or url_cierre and perms.practicas.gestionar_cierre or url_rubricas and perms.practicas.gestionar_rubrica or url_informes and perms.practicas.asignar_docente or url_evaluaciones and perms.practicas.evaluar_informe or url_reportes and perms.practicas.ver_reportes or url_notificaciones and perms.notificaciones.view_notificacion or url_admin and user.is_staff %}
+<div class="row g-3 mt-1">
+  {% if url_mipractica and perms.practicas.add_practica %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="card-title h5">Mi practica</h2>
+        <p class="card-text">Estado, etapas y documentos de tu practica.</p>
+        <a href="{{ url_mipractica }}" class="btn btn-primary">Entrar</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% if url_bitacora and perms.practicas.add_practica %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="card-title h5">Bitacora</h2>
+        <p class="card-text">Registro semanal de horas y actividades.</p>
+        <a href="{{ url_bitacora }}" class="btn btn-primary">Entrar</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% if url_postulaciones and perms.practicas.recibir_practica or url_postulaciones and perms.practicas.resolver_practica %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="card-title h5">Postulaciones</h2>
+        <p class="card-text">Postulaciones recibidas y por resolver.</p>
+        <a href="{{ url_postulaciones }}" class="btn btn-primary">Entrar</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% if url_cierre and perms.practicas.gestionar_cierre %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="card-title h5">Cierre</h2>
+        <p class="card-text">Formalizacion de recepcion y plazos del cierre.</p>
+        <a href="{{ url_cierre }}" class="btn btn-primary">Entrar</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% if url_rubricas and perms.practicas.gestionar_rubrica %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="card-title h5">Rubricas</h2>
+        <p class="card-text">Rubricas de evaluacion de informes.</p>
+        <a href="{{ url_rubricas }}" class="btn btn-primary">Entrar</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% if url_informes and perms.practicas.asignar_docente %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="card-title h5">Informes</h2>
+        <p class="card-text">Informes recibidos y asignacion de docentes.</p>
+        <a href="{{ url_informes }}" class="btn btn-primary">Entrar</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% if url_evaluaciones and perms.practicas.evaluar_informe %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="card-title h5">Mis evaluaciones</h2>
+        <p class="card-text">Evaluacion de informes con rubrica.</p>
+        <a href="{{ url_evaluaciones }}" class="btn btn-primary">Entrar</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% if url_reportes and perms.practicas.ver_reportes %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="card-title h5">Reportes</h2>
+        <p class="card-text">Panel de reportes del proceso.</p>
+        <a href="{{ url_reportes }}" class="btn btn-primary">Entrar</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% if url_notificaciones and perms.notificaciones.view_notificacion %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="card-title h5">Notificaciones</h2>
+        <p class="card-text">Avisos y correos del sistema.</p>
+        <a href="{{ url_notificaciones }}" class="btn btn-primary">Entrar</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% if url_admin and user.is_staff %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="card-title h5">Administracion</h2>
+        <p class="card-text">Gestion de empresas, supervisores y procesos.</p>
+        <a href="{{ url_admin }}" class="btn btn-primary">Entrar</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% else %}
+<p class="mt-3">Aun no hay modulos disponibles</p>
+{% endif %}
+{% endblock %}

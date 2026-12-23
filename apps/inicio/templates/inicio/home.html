@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Practicas IICG{% endblock %}
+
+{% block content %}
+<h1 class="mb-1">Hola, {{ nombre_usuario }}</h1>
+<p class="text-muted mb-4">Rol: {{ rol_usuario }}</p>
+
+<div class="row g-3">
+  {% url 'practicas:mi_practica' as url_mi_practica %}
+  {% if url_mi_practica and perms.practicas.add_practica %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Mi practica</h5>
+        <p class="card-text">Postula y sigue tu practica paso a paso.</p>
+        <a class="btn btn-primary" href="{{ url_mi_practica }}">Ir a Mi practica</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% url 'practicas:bitacora' as url_bitacora %}
+  {% if url_bitacora and perms.practicas.add_practica %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Bitacora</h5>
+        <p class="card-text">Registra tus semanas de trabajo.</p>
+        <a class="btn btn-primary" href="{{ url_bitacora }}">Ir a Bitacora</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% url 'practicas:postulaciones' as url_postulaciones %}
+  {% if url_postulaciones and perms.practicas.recibir_practica or url_postulaciones and perms.practicas.resolver_practica %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Postulaciones</h5>
+        <p class="card-text">Revisa y resuelve las postulaciones recibidas.</p>
+        <a class="btn btn-primary" href="{{ url_postulaciones }}">Ir a Postulaciones</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% url 'practicas:cierre' as url_cierre %}
+  {% if url_cierre and perms.practicas.gestionar_cierre %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Cierre</h5>
+        <p class="card-text">Constancias, encuesta y registro en Banner.</p>
+        <a class="btn btn-primary" href="{{ url_cierre }}">Ir a Cierre</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% url 'evaluaciones:rubricas' as url_rubricas %}
+  {% if url_rubricas and perms.practicas.gestionar_rubrica %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Rubricas</h5>
+        <p class="card-text">Sube y activa las rubricas de evaluacion.</p>
+        <a class="btn btn-primary" href="{{ url_rubricas }}">Ir a Rubricas</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% url 'practicas:informes' as url_informes %}
+  {% if url_informes and perms.practicas.asignar_docente %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Informes</h5>
+        <p class="card-text">Asigna docentes evaluadores.</p>
+        <a class="btn btn-primary" href="{{ url_informes }}">Ir a Informes</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% url 'evaluaciones:mis_evaluaciones' as url_mis_evaluaciones %}
+  {% if url_mis_evaluaciones and perms.practicas.evaluar_informe %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Mis evaluaciones</h5>
+        <p class="card-text">Evalua los informes de tus practicas.</p>
+        <a class="btn btn-primary" href="{{ url_mis_evaluaciones }}">Ir a Mis evaluaciones</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% url 'reportes:panel' as url_reportes %}
+  {% if url_reportes and perms.practicas.ver_reportes %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Reportes</h5>
+        <p class="card-text">Indicadores del proceso de practicas.</p>
+        <a class="btn btn-primary" href="{{ url_reportes }}">Ir a Reportes</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% url 'notificaciones:lista' as url_notificaciones %}
+  {% if url_notificaciones and perms.notificaciones.view_notificacion %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Notificaciones</h5>
+        <p class="card-text">Correos enviados por el sistema.</p>
+        <a class="btn btn-primary" href="{{ url_notificaciones }}">Ir a Notificaciones</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if not hay_modulos %}
+  <div class="col-12">
+    <p class="text-muted">Aun no hay modulos disponibles.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

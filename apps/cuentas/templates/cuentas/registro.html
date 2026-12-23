@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Registro - Practicas IICG{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h1 class="mb-4">Registro de estudiante</h1>
+    <form method="post">
+      {% csrf_token %}
+      {% include "parciales/form_campos.html" %}
+      <button type="submit" class="btn btn-primary">Registrarme</button>
+      <a class="btn btn-link" href="{% url 'cuentas:login' %}">Ya tengo cuenta</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

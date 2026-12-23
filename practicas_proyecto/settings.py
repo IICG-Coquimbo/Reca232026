@@ -58,12 +58,15 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "practicas_proyecto.wsgi.application"
 
-# Base de datos: el proyecto parte con SQLite. El estudiante la cambia
-# a PostgreSQL (leyendo los datos del .env) siguiendo la guia de la prueba.
+# Base de datos: PostgreSQL, leyendo los datos del .env
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ["POSTGRES_DB"],
+        "USER": os.environ["POSTGRES_USER"],
+        "PASSWORD": os.environ["POSTGRES_PASSWORD"],
+        "HOST": os.environ.get("POSTGRES_HOST", "db"),
+        "PORT": os.environ.get("POSTGRES_PORT", "5432"),
     }
 }
 

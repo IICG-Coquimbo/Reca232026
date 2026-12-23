@@ -1,7 +1,7 @@
-.env
-__pycache__/
-*.pyc
+# (lo que ya tenías arriba)
 db.sqlite3
 media/
 staticfiles/
 .venv/
+.env
+__pycache__/

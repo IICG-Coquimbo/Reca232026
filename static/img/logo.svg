@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Practicas IICG">
+  <rect width="120" height="120" rx="22" fill="#1F4E79"/>
+  <polygon points="60,26 104,46 60,66 16,46" fill="#E8A33D"/>
+  <path d="M34 56 v20 c0 8 12 14 26 14 s26 -6 26 -14 V56 L60 68 Z" fill="#FFFFFF" opacity="0.95"/>
+  <rect x="96" y="48" width="4" height="26" fill="#E8A33D"/>
+  <circle cx="98" cy="78" r="5" fill="#E8A33D"/>
+</svg>

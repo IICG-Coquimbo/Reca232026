@@ -1,0 +1,36 @@
+id,tipo,descripcion,actor,app,prioridad
+RF-01,Funcional,"Como estudiante quiero registrarme con nombre, correo institucional, RUT, teléfono y contraseña para postular a mi práctica.",Estudiante,cuentas,Alta
+RF-02,Funcional,"Como usuario quiero iniciar y cerrar sesión para acceder a mis funciones de forma segura.",Todos,cuentas,Alta
+RF-03,Funcional,"Como estudiante quiero subir mi Formulario de Inscripción en Word y que el sistema lo lea y cargue los datos en un formulario para revisarlos y corregirlos antes de guardar.",Estudiante,practicas,Alta
+RF-04,Funcional,"Como estudiante quiero subir mi Plan de Práctica en Word y que el sistema cargue el objetivo general, los objetivos específicos, las actividades, los productos y las herramientas.",Estudiante,practicas,Alta
+RF-05,Funcional,"Como estudiante quiero adjuntar el formulario y el plan firmados y timbrados por el supervisor en PDF, y que el sistema no me deje enviar la postulación sin ambos.",Estudiante,practicas,Alta
+RF-06,Funcional,"Como estudiante quiero que el sistema valide los requisitos al enviar (plazo de postulación, cinco días hábiles de anticipación, mínimo de horas, fechas coincidentes y al menos tres objetivos específicos) para evitar rechazos.",Estudiante,practicas,Alta
+RF-07,Funcional,"Como estudiante quiero ver en qué etapa está mi práctica (de las siete) y su historial de cambios para saber qué debo hacer.",Estudiante,practicas,Alta
+RF-08,Funcional,"Como secretaría quiero ver las postulaciones recibidas, registrar su recepción y derivarlas a jefatura para su revisión.",Secretaría,practicas,Alta
+RF-09,Funcional,"Como jefatura quiero aprobar, observar (con comentarios) o rechazar la documentación de una postulación para autorizar o corregir la práctica.",Jefatura,practicas,Alta
+RF-10,Funcional,"Como estudiante quiero recibir las observaciones, corregir y reenviar dentro de diez días hábiles para que mi postulación continúe.",Estudiante,practicas,Alta
+RF-11,Funcional,"Como secretaría quiero adjuntar la Carta de Aceptación y Compromiso a una postulación aprobada para que el estudiante la descargue.",Secretaría,practicas,Media
+RF-12,Funcional,"Como estudiante quiero subir la carta firmada por la empresa, y como secretaría quiero autorizar el inicio solo cuando la carta fue recibida antes de la fecha de inicio.",Estudiante,practicas,Alta
+RF-13,Funcional,"Como estudiante quiero llevar una bitácora semanal con horas, actividades, herramientas, dificultades, soluciones y resultados para respaldar mi informe.",Estudiante,practicas,Media
+RF-14,Funcional,"Como estudiante quiero notificar el término de mi práctica dentro de diez días corridos, y que el sistema verifique que completé las horas mínimas con mi bitácora.",Estudiante,practicas,Alta
+RF-15,Funcional,"Como secretaría quiero enviar la constancia de término, recibirla firmada por la empresa y registrar la encuesta de percepción respondida por el estudiante.",Secretaría,practicas,Media
+RF-16,Funcional,"Como secretaría quiero solicitar la evaluación del supervisor para que le llegue por correo un enlace único.",Secretaría,evaluaciones,Alta
+RF-17,Funcional,"Como supervisor quiero responder la evaluación de competencias genéricas desde el enlace del correo, sin crear una cuenta.",Supervisor,evaluaciones,Alta
+RF-18,Funcional,"Como estudiante quiero entregar mi informe en PDF con sus anexos dentro de treinta días corridos desde el término.",Estudiante,practicas,Alta
+RF-19,Funcional,"Como secretaría quiero formalizar la recepción del informe y que el sistema lo habilite para evaluación solo si el supervisor aprobó con nota igual o superior a 5,0.",Secretaría,practicas,Alta
+RF-20,Funcional,"Como jefatura quiero subir la rúbrica en Excel y que el sistema genere el formato de evaluación, y activar una rúbrica a la vez.",Jefatura,evaluaciones,Alta
+RF-21,Funcional,"Como jefatura quiero asignar un docente evaluador a cada informe habilitado.",Jefatura,practicas,Alta
+RF-22,Funcional,"Como docente quiero evaluar el informe en la plataforma indicador por indicador, guardar un borrador y enviar la evaluación con el cálculo automático de la nota.",Docente,evaluaciones,Alta
+RF-23,Funcional,"Como estudiante quiero ver las observaciones si mi informe queda pendiente y reenviarlo corregido dentro de diez días corridos para una segunda revisión del mismo docente.",Estudiante,practicas,Media
+RF-24,Funcional,"Como secretaría quiero que el sistema calcule la nota final (70% informe y 30% supervisor), cierre la práctica y registre el paso a Banner, y que el estudiante reciba el desglose por correo.",Secretaría,evaluaciones,Alta
+RF-25,Funcional,"Como jefatura o secretaría quiero un panel con prácticas por etapa, plazos por vencer, evaluaciones pendientes por docente y promedio de notas.",Jefatura,reportes,Media
+RF-26,Funcional,"Como usuario quiero recibir un correo electrónico en cada hito de mi práctica y que el sistema guarde el registro de los correos enviados.",Todos,notificaciones,Alta
+RF-27,Funcional,"Como secretaría quiero procesar los plazos para cancelar las correcciones vencidas y enviar recordatorios de vencimientos próximos.",Secretaría,practicas,Media
+RNF-01,No Funcional,"Los archivos se validan por tipo y tamaño: Word (.docx) para formulario y plan, PDF para documentos firmados, constancia, informe y carta, y Excel (.xlsx) para la rúbrica; máximo 10 MB cada uno.",Sistema,transversal,Alta
+RNF-02,No Funcional,"Las contraseñas se guardan con hash seguro; cada estudiante ve solo su práctica y el RUT solo lo ven secretaría, jefatura y el docente asignado.",Sistema,cuentas,Alta
+RNF-03,No Funcional,"El sistema conserva el historial de etapas de cada práctica con fecha, hora y usuario.",Sistema,practicas,Media
+RNF-04,No Funcional,"La interfaz debe ser responsive y usable en computador y celular.",Sistema,transversal,Media
+RNF-05,No Funcional,"Los correos se envían por SMTP configurable con variables de entorno; en desarrollo se muestran en la consola del contenedor.",Sistema,notificaciones,Alta
+RNF-06,No Funcional,"El enlace de la evaluación del supervisor es único, no adivinable y se puede usar una sola vez.",Sistema,evaluaciones,Alta
+RNF-07,No Funcional,"La lectura de los documentos Word es asistida: el estudiante siempre revisa y confirma los datos antes de que se guarden.",Sistema,practicas,Alta
+RNF-08,No Funcional,"Las notas usan la escala de 1,0 a 7,0 con un decimal, con exigencia del 60% para el 4,0.",Sistema,evaluaciones,Alta

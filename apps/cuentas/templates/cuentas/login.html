@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión - Practicas IICG{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <h1 class="h3 mb-3">Iniciar sesión</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% include "parciales/form_campos.html" %}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+            <a href="{% url 'cuentas:registro' %}" class="btn btn-link">Registrarse</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Evaluación de informe - Practicas IICG{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="h3 mb-1">Evaluación de informe</h1>
+        <p class="text-muted mb-0">
+            Práctica #{{ evaluacion.practica_id }} ·
+            {{ evaluacion.practica.estudiante.get_full_name|default:evaluacion.practica.estudiante.username }} ·
+            {{ evaluacion.practica.empresa.nombre }}
+        </p>
+        <p class="text-muted mb-0">
+            Evaluación {{ evaluacion.numero }} · {{ evaluacion.rubrica.nombre }}
+        </p>
+    </div>
+    <a href="{% url 'evaluaciones:evaluacion_list' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+</div>
+
+{% if evaluacion.estado == "enviada" or not puede_editar %}
+    {% if evaluacion.estado == "enviada" %}
+    <div class="alert alert-info">
+        <strong>Nota calculada:</strong> {{ evaluacion.nota|floatformat:"1" }}
+        {% if evaluacion.porcentaje is not None %}· <strong>Porcentaje:</strong> {{ evaluacion.porcentaje|floatformat:"1" }}%{% endif %}
+        {% if evaluacion.enviada_en %}· <strong>Enviada:</strong> {{ evaluacion.enviada_en|date:"d-m-Y" }}{% endif %}
+    </div>
+    {% else %}
+    <div class="alert alert-warning">Solo el docente asignado puede modificar esta evaluación.</div>
+    {% endif %}
+
+    <div class="card mb-3">
+        <div class="card-header">Observaciones</div>
+        <div class="card-body">{{ evaluacion.observaciones|default:"Sin observaciones."|linebreaksbr }}</div>
+    </div>
+
+    {% for seccion in form.secciones %}
+    <div class="card mb-3">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <strong>{{ seccion.seccion.tipo }}</strong>
+            <span class="badge bg-secondary">Ponderación: {% widthratio seccion.seccion.ponderacion 1 100 %}%</span>
+        </div>
+        <div class="card-body">
+            {% for item in seccion.indicadores %}
+            <p class="mb-2">
+                <strong>{{ item.indicador.indicador }}</strong><br>
+                Puntaje:
+                {% if item.puntaje and item.puntaje.puntaje is not None %}
+                {{ item.puntaje.puntaje }}
+                {% else %}
+                -
+                {% endif %}
+            </p>
+            {% empty %}
+            <p class="mb-0">Esta sección no tiene indicadores.</p>
+            {% endfor %}
+        </div>
+    </div>
+    {% empty %}
+    <p>La rúbrica no tiene secciones.</p>
+    {% endfor %}
+{% else %}
+<form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for oculto in form.hidden_fields %}{{ oculto }}{% endfor %}
+
+    {% for seccion in form.secciones %}
+    <div class="card mb-3">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <strong>{{ seccion.seccion.tipo }}</strong>
+            <span class="badge bg-secondary">Ponderación: {% widthratio seccion.seccion.ponderacion 1 100 %}%</span>
+        </div>
+        <div class="card-body">
+            {% for item in seccion.indicadores %}
+            <div class="mb-4{% if not forloop.last %} border-bottom pb-3{% endif %}">
+                <h2 class="h6">{{ forloop.counter }}. {{ item.indicador.indicador }}</h2>
+                {% if item.indicador.criterio %}
+                <p class="text-muted small mb-2">{{ item.indicador.criterio }}</p>
+                {% endif %}
+                <ul class="small text-muted mb-2">
+                    <li><strong>0:</strong> {{ item.indicador.descripcion_0 }}</li>
+                    <li><strong>1:</strong> {{ item.indicador.descripcion_1 }}</li>
+                    <li><strong>2:</strong> {{ item.indicador.descripcion_2 }}</li>
+                </ul>
+                <div class="mb-2">{{ item.campo }}</div>
+                {% for error in item.campo.errors %}
+                <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+            {% empty %}
+            <p class="mb-0">Esta sección no tiene indicadores.</p>
+            {% endfor %}
+        </div>
+    </div>
+    {% empty %}
+    <p>La rúbrica no tiene secciones.</p>
+    {% endfor %}
+
+    <div class="mb-3">
+        <label class="form-label" for="{{ form.observaciones.id_for_label }}">{{ form.observaciones.label }}</label>
+        {{ form.observaciones }}
+        {% for error in form.observaciones.errors %}
+        <div class="text-danger small">{{ error }}</div>
+        {% endfor %}
+    </div>
+
+    <button type="submit" name="accion" value="guardar" class="btn btn-outline-primary">Guardar borrador</button>
+    <button type="submit" name="accion" value="enviar" class="btn btn-primary">Enviar evaluación</button>
+    <a href="{% url 'evaluaciones:evaluacion_list' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endif %}
+{% endblock %}

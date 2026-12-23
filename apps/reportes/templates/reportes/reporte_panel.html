@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Reportes - Practicas IICG{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Panel de reportes</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Promedio de notas finales</h2>
+                {% if promedio_notas is not None %}
+                <p class="display-6 mb-0">{{ promedio_notas|floatformat:"1" }}</p>
+                {% else %}
+                <p class="text-muted mb-0">Aún no hay prácticas finalizadas.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h4 mb-3">Prácticas por etapa</h2>
+<div class="row g-3 mb-4">
+    {% for numero, etapa in resumen_por_etapa.items %}
+    <div class="col-md-6 col-xl-4">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <strong>Etapa {{ etapa.etapa }}: {{ etapa.nombre }}</strong>
+                <span class="badge bg-primary">{{ etapa.total }}</span>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0">
+                        <thead>
+                            <tr>
+                                <th>Estado</th>
+                                <th class="text-end">Cantidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for estado in etapa.estados %}
+                            <tr>
+                                <td>{{ estado.nombre }}</td>
+                                <td class="text-end">{{ estado.cantidad }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="2" class="text-center">Sin estados.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <p class="text-muted">No hay prácticas registradas.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<h2 class="h4 mb-3">Plazos por vencer</h2>
+<div class="table-responsive mb-4">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Práctica</th>
+                <th>Estudiante</th>
+                <th>Estado</th>
+                <th>Límite de corrección</th>
+                <th>Límite de revisión</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for practica in plazos_por_vencer %}
+            <tr>
+                <td>#{{ practica.pk }}</td>
+                <td>{{ practica.estudiante.get_full_name|default:practica.estudiante.username }}</td>
+                <td>{{ practica.get_estado_display }}</td>
+                <td>
+                    {% if practica.fecha_limite_correccion %}
+                    {{ practica.fecha_limite_correccion|date:"d-m-Y" }}
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+                <td>
+                    {% if practica.fecha_limite_revision %}
+                    {{ practica.fecha_limite_revision|date:"d-m-Y" }}
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">No hay plazos por vencer en los próximos 3 días.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 class="h4 mb-3">Evaluaciones pendientes por docente</h2>
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Docente</th>
+                <th class="text-end">Evaluaciones en borrador</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in carga_docentes %}
+            <tr>
+                <td>{{ fila.docente }}</td>
+                <td class="text-end">{{ fila.cantidad }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2" class="text-center">No hay evaluaciones pendientes.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

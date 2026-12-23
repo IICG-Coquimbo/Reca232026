@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Mis evaluaciones - Practicas IICG{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Mis evaluaciones</h1>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Práctica</th>
+                <th>Estudiante</th>
+                <th>Empresa</th>
+                <th>Evaluación</th>
+                <th>Estado</th>
+                <th>Nota</th>
+                <th>Creada</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for evaluacion in object_list %}
+            <tr>
+                <td>#{{ evaluacion.practica_id }}</td>
+                <td>{{ evaluacion.practica.estudiante.get_full_name|default:evaluacion.practica.estudiante.username }}</td>
+                <td>{{ evaluacion.practica.empresa.nombre }}</td>
+                <td>{{ evaluacion.numero }}</td>
+                <td>{{ evaluacion.get_estado_display }}</td>
+                <td>
+                    {% if evaluacion.nota is not None %}
+                    {{ evaluacion.nota|floatformat:"1" }}
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+                <td>{{ evaluacion.creada|date:"d-m-Y" }}</td>
+                <td>
+                    <a href="{% url 'evaluaciones:evaluacion_form' evaluacion.pk %}" class="btn btn-sm btn-primary">
+                        {% if evaluacion.estado == "borrador" %}Evaluar{% else %}Ver evaluación{% endif %}
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" class="text-center">No tiene evaluaciones asignadas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

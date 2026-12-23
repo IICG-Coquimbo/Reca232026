@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo|default:"Confirmar acción" }} - Practicas IICG{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ titulo|default:"Confirmar acción" }}</h1>
+
+{% if ya_respondida %}
+<div class="alert alert-warning">Este enlace ya fue utilizado.</div>
+{% else %}
+{% if mensaje %}<p>{{ mensaje }}</p>{% endif %}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% include "parciales/form_campos.html" %}
+    <button type="submit" class="btn btn-primary">{{ texto_boton|default:"Confirmar" }}</button>
+    {% if url_cancelar %}
+    <a href="{{ url_cancelar }}" class="btn btn-secondary">Cancelar</a>
+    {% endif %}
+</form>
+{% endif %}
+{% endblock %}

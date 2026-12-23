@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ object.nombre }} - Practicas IICG{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="h3 mb-1">{{ object.nombre }}</h1>
+        {% if object.activa %}
+        <span class="badge bg-success">Activa</span>
+        {% else %}
+        <span class="badge bg-secondary">Inactiva</span>
+        {% endif %}
+    </div>
+    <a href="{% url 'evaluaciones:rubrica_list' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+</div>
+
+<p class="mb-1"><strong>Carrera:</strong> {{ object.carrera|default:"-" }}</p>
+<p class="mb-1"><strong>Exigencia:</strong> {% widthratio object.exigencia 1 100 %}%</p>
+{% if object.resultados_aprendizaje %}
+<div class="mb-3">
+    <strong>Resultados de aprendizaje:</strong>
+    <p class="mb-0">{{ object.resultados_aprendizaje|linebreaksbr }}</p>
+</div>
+{% endif %}
+
+{% if not object.activa and perms.practicas.gestionar_rubrica %}
+<a href="{% url 'evaluaciones:rubrica_activar' object.pk %}" class="btn btn-success mb-3">Activar rúbrica</a>
+{% endif %}
+
+{% for seccion in object.secciones.all %}
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>{{ seccion.tipo }}</strong>
+        <span class="badge bg-secondary">Ponderación: {% widthratio seccion.ponderacion 1 100 %}%</span>
+    </div>
+    <div class="card-body">
+        {% for indicador in seccion.indicadores.all %}
+        <div class="mb-4{% if not forloop.last %} border-bottom pb-3{% endif %}">
+            <h2 class="h6">{{ forloop.counter }}. {{ indicador.indicador }}</h2>
+            {% if indicador.apartado %}<p class="mb-1 small"><strong>Apartado:</strong> {{ indicador.apartado }}</p>{% endif %}
+            {% if indicador.resultado_aprendizaje %}<p class="mb-1 small"><strong>Resultado de aprendizaje:</strong> {{ indicador.resultado_aprendizaje }}</p>{% endif %}
+            {% if indicador.criterio %}<p class="mb-2 small"><strong>Criterio:</strong> {{ indicador.criterio }}</p>{% endif %}
+            <div class="table-responsive">
+                <table class="table table-sm table-bordered mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">Nivel</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0</td>
+                            <td>{{ indicador.descripcion_0 }}</td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>{{ indicador.descripcion_1 }}</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>{{ indicador.descripcion_2 }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% empty %}
+        <p class="mb-0">Esta sección no tiene indicadores.</p>
+        {% endfor %}
+    </div>
+</div>
+{% empty %}
+<p>La rúbrica no tiene secciones.</p>
+{% endfor %}
+{% endblock %}

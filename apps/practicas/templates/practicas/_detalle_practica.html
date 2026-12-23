@@ -1,0 +1,238 @@
+{% if practica %}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-7 g-2 mb-4">
+  {% for etapa in etapas %}
+    <div class="col">
+      <div class="card h-100 {% if etapa.actual %}border-warning shadow-sm{% endif %}">
+        <div class="card-body p-2 text-center">
+          <div class="small text-muted">Etapa {{ etapa.numero }}</div>
+          <div class="fw-semibold">{{ etapa.nombre }}</div>
+          {% if etapa.actual %}
+            <span class="badge badge-acento">Actual</span>
+          {% endif %}
+          {% if etapa.plazo %}
+            <div class="small mt-2">
+              <span class="badge {% if etapa.plazo.urgente %}badge-acento{% else %}bg-light text-dark{% endif %}">
+                {{ etapa.plazo.texto }}{% if etapa.plazo.fecha %}: {{ etapa.plazo.fecha|date:"d-m-Y" }}{% endif %}
+              </span>
+              {% if etapa.plazo.detalle %}<div class="mt-1 {% if etapa.plazo.urgente %}fw-semibold{% else %}text-muted{% endif %}">{{ etapa.plazo.detalle }}</div>{% endif %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-header"><strong>Datos de la practica</strong></div>
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <p class="mb-1"><strong>Estudiante:</strong> {{ practica.estudiante.get_full_name|default:practica.estudiante.username }}</p>
+        <p class="mb-1"><strong>Correo:</strong> {{ practica.estudiante.email|default:"-" }}</p>
+        {% if mostrar_contacto %}
+          <p class="mb-1"><strong>RUT:</strong> {% if perfil_estudiante %}{{ perfil_estudiante.rut|default:"-" }}{% else %}-{% endif %}</p>
+          <p class="mb-1"><strong>Telefono:</strong> {% if perfil_estudiante %}{{ perfil_estudiante.telefono|default:"-" }}{% else %}-{% endif %}</p>
+        {% endif %}
+        <p class="mb-1"><strong>Proceso:</strong> {{ practica.proceso.nombre }}</p>
+        <p class="mb-1"><strong>Empresa:</strong> {{ practica.empresa.nombre }} (RUT {{ practica.empresa.rut }})</p>
+        <p class="mb-1"><strong>Supervisor:</strong> {{ practica.supervisor.nombre }} - {{ practica.supervisor.cargo }}</p>
+        <p class="mb-0"><strong>Correo supervisor:</strong> {{ practica.supervisor.correo }}</p>
+      </div>
+      <div class="col-md-6">
+        <p class="mb-1"><strong>Docente asignado:</strong>
+          {% if practica.docente %}{{ practica.docente.get_full_name|default:practica.docente.username }}{% else %}Sin asignar{% endif %}
+        </p>
+        <p class="mb-1"><strong>Como consiguio:</strong> {{ practica.get_como_consiguio_display }}{% if practica.como_consiguio_otro %} - {{ practica.como_consiguio_otro }}{% endif %}</p>
+        <p class="mb-1"><strong>Modalidad:</strong> {{ practica.get_modalidad_display }}</p>
+        <p class="mb-1"><strong>Supervision remota:</strong> {{ practica.supervision_remota|default:"-" }}</p>
+        <p class="mb-1"><strong>Plataforma:</strong> {{ practica.plataforma|default:"-" }}</p>
+        <p class="mb-1"><strong>Fecha de inicio:</strong> {% if practica.fecha_inicio %}{{ practica.fecha_inicio|date:"d-m-Y" }}{% else %}-{% endif %}</p>
+        <p class="mb-1"><strong>Fecha de termino:</strong> {% if practica.fecha_termino %}{{ practica.fecha_termino|date:"d-m-Y" }}{% else %}-{% endif %}</p>
+        <p class="mb-1"><strong>Total de horas:</strong> {{ practica.total_horas|default:"-" }}</p>
+        <p class="mb-1"><strong>Dias de trabajo:</strong> {{ practica.dias_trabajo|default:"-" }}</p>
+        <p class="mb-1"><strong>Horario:</strong> {{ practica.horario|default:"-" }}</p>
+        <p class="mb-0"><strong>Colacion:</strong> {{ practica.colacion|default:"-" }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-header"><strong>Plazos y estado del proceso</strong></div>
+  <div class="card-body">
+    <div class="row g-2">
+      <div class="col-md-4"><strong>Recepcion:</strong> {% if practica.fecha_recepcion %}{{ practica.fecha_recepcion|date:"d-m-Y" }}{% else %}-{% endif %}</div>
+      <div class="col-md-4"><strong>Limite de revision:</strong> {% if practica.fecha_limite_revision %}{{ practica.fecha_limite_revision|date:"d-m-Y" }}{% else %}-{% endif %}</div>
+      <div class="col-md-4"><strong>Limite de correccion:</strong> {% if practica.fecha_limite_correccion %}{{ practica.fecha_limite_correccion|date:"d-m-Y" }}{% else %}-{% endif %}</div>
+      <div class="col-md-4"><strong>Aviso de termino:</strong> {% if practica.fecha_aviso_termino %}{{ practica.fecha_aviso_termino|date:"d-m-Y" }}{% else %}-{% endif %}</div>
+      <div class="col-md-4"><strong>Entrega de informe:</strong> {% if practica.fecha_entrega_informe %}{{ practica.fecha_entrega_informe|date:"d-m-Y" }}{% else %}-{% endif %}</div>
+      <div class="col-md-4"><strong>Nota final:</strong> {% if practica.nota_final is not None %}{{ practica.nota_final|floatformat:"1" }}{% else %}-{% endif %}</div>
+      <div class="col-md-4"><strong>Recepcion formalizada:</strong> {% if practica.recepcion_formalizada %}Si{% else %}No{% endif %}</div>
+      <div class="col-md-4"><strong>Encuesta respondida:</strong> {% if practica.encuesta_respondida %}Si{% else %}No{% endif %}</div>
+      <div class="col-md-4"><strong>Registrada en Banner:</strong> {% if practica.registrada_en_banner %}Si{% else %}No{% endif %}</div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-header"><strong>Plan de Practica</strong></div>
+  <div class="card-body">
+    {% if plan %}
+      <p><strong>Objetivo general:</strong> {{ plan.objetivo_general }}</p>
+      <p><strong>Software:</strong> {{ plan.software|default:"-" }}</p>
+      <p class="mb-1"><strong>Fechas del plan:</strong> {% if plan.fecha_inicio %}{{ plan.fecha_inicio|date:"d-m-Y" }}{% else %}-{% endif %} al {% if plan.fecha_termino %}{{ plan.fecha_termino|date:"d-m-Y" }}{% else %}-{% endif %}</p>
+      <p><strong>Total de horas del plan:</strong> {{ plan.total_horas|default:"-" }}</p>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Codigo</th>
+              <th>Texto</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items_plan %}
+              <tr>
+                <td>{{ item.get_tipo_display }}</td>
+                <td>{{ item.codigo }}</td>
+                <td>{{ item.texto }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="3" class="text-muted">El plan no tiene items registrados.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">Aun no se ha importado el Plan de Practica.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-header"><strong>Documentos</strong></div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-sm table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Version</th>
+            <th>Fecha</th>
+            <th>Subido por</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for documento in documentos %}
+            <tr>
+              <td>{{ documento.get_tipo_display }}</td>
+              <td>{{ documento.version }}</td>
+              <td>{{ documento.fecha|date:"d-m-Y H:i" }}</td>
+              <td>{% if documento.subido_por %}{{ documento.subido_por.get_full_name|default:documento.subido_por.username }}{% else %}-{% endif %}</td>
+              <td>
+                {% if perms.practicas.view_documento %}
+                  <a class="btn btn-sm btn-outline-primary" href="{% url 'practicas:documento_descargar' documento.pk %}">Descargar</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-muted">No hay documentos adjuntos.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-header"><strong>Bitacora semanal</strong></div>
+  <div class="card-body">
+    <p class="mb-2">Horas registradas en bitacora: <strong>{{ total_horas_bitacora }}</strong> de {{ practica.proceso.horas_minimas }} exigidas.</p>
+    {% if perms.practicas.add_practica %}
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'practicas:bitacora_list' %}">Ver bitacora</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-header"><strong>Evaluaciones</strong></div>
+  <div class="card-body">
+    <h2 class="h6">Evaluacion del supervisor</h2>
+    {% if evaluacion_supervisor %}
+      <p class="mb-1">Solicitada: {{ evaluacion_supervisor.solicitada_en|date:"d-m-Y H:i" }}</p>
+      <p class="mb-1">Respondida: {% if evaluacion_supervisor.respondida_en %}{{ evaluacion_supervisor.respondida_en|date:"d-m-Y H:i" }}{% else %}Pendiente{% endif %}</p>
+      <p class="mb-1">Horas confirmadas: {% if evaluacion_supervisor.horas_confirmadas %}Si{% else %}No{% endif %}</p>
+      <p class="mb-3">Nota: {% if evaluacion_supervisor.nota is not None %}{{ evaluacion_supervisor.nota|floatformat:"1" }}{% else %}Pendiente{% endif %}</p>
+    {% else %}
+      <p class="text-muted">No se ha solicitado la evaluacion del supervisor.</p>
+    {% endif %}
+
+    <h2 class="h6">Evaluaciones del informe</h2>
+    {% if evaluaciones_informe %}
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Numero</th>
+              <th>Docente</th>
+              <th>Rubrica</th>
+              <th>Estado</th>
+              <th>Nota</th>
+              <th>Porcentaje</th>
+              <th>Enviada</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for evaluacion in evaluaciones_informe %}
+              <tr>
+                <td>{{ evaluacion.numero }}</td>
+                <td>{{ evaluacion.docente.get_full_name|default:evaluacion.docente.username }}</td>
+                <td>{{ evaluacion.rubrica.nombre }}</td>
+                <td>{{ evaluacion.get_estado_display }}</td>
+                <td>{% if evaluacion.nota is not None %}{{ evaluacion.nota|floatformat:"1" }}{% else %}-{% endif %}</td>
+                <td>{% if evaluacion.porcentaje is not None %}{{ evaluacion.porcentaje|floatformat:"1" }}%{% else %}-{% endif %}</td>
+                <td>{% if evaluacion.enviada_en %}{{ evaluacion.enviada_en|date:"d-m-Y H:i" }}{% else %}-{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">Sin evaluaciones de informe.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header"><strong>Historial de etapas</strong></div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-sm table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Comentario</th>
+            <th>Usuario</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for registro in historial %}
+            <tr>
+              <td>{{ registro.fecha|date:"d-m-Y H:i" }}</td>
+              <td>{{ registro.get_estado_display }}</td>
+              <td>{{ registro.comentario|default:"-" }}</td>
+              <td>{% if registro.usuario %}{{ registro.usuario.get_full_name|default:registro.usuario.username }}{% else %}-{% endif %}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" class="text-muted">Sin movimientos registrados.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endif %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <h1 class="h3 mb-1">Editar datos de la practica</h1>
+        <p class="text-muted mb-0">Estado actual: {{ object.get_estado_display }}</p>
+      </div>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'practicas:practica_detail' %}">Volver</a>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <p class="text-muted">Empresa: <strong>{{ object.empresa }}</strong> | Supervisor: <strong>{{ object.supervisor }}</strong></p>
+        <form method="post">
+          {% csrf_token %}
+          {% include "parciales/form_campos.html" %}
+          <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a class="btn btn-outline-secondary" href="{% url 'practicas:practica_detail' %}">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

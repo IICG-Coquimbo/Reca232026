@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Postulaciones</h1>
+    <p class="text-muted mb-0">Postulaciones derivadas a recepcion y revision.</p>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-sm-6 col-md-4">
+        <label class="form-label" for="filtro-estado">Estado</label>
+        <select name="estado" id="filtro-estado" class="form-select">
+          <option value="" {% if not estado_filtro %}selected{% endif %}>Todos</option>
+          {% for valor, etiqueta in estados %}
+            <option value="{{ valor }}" {% if valor == estado_filtro %}selected{% endif %}>{{ etiqueta }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Estudiante</th>
+            <th>Empresa</th>
+            <th>Proceso</th>
+            <th>Estado</th>
+            <th>Recepcion</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for practica in object_list %}
+            <tr>
+              <td>{{ practica.estudiante.get_full_name|default:practica.estudiante.username }}</td>
+              <td>{{ practica.empresa.nombre }}</td>
+              <td>{{ practica.proceso.nombre }}</td>
+              <td><span class="badge bg-primary">{{ practica.get_estado_display }}</span></td>
+              <td>{% if practica.fecha_recepcion %}{{ practica.fecha_recepcion|date:"d-m-Y" }}{% else %}-{% endif %}</td>
+              <td>
+                <div class="d-flex flex-wrap gap-1">
+                  <a class="btn btn-sm btn-outline-secondary" href="{% url 'practicas:postulacion_detail' practica.pk %}">Ver</a>
+                  {% if practica.estado == "enviada" and perms.practicas.recibir_practica %}
+                    <a class="btn btn-sm btn-primary" href="{% url 'practicas:postulacion_recibir' practica.pk %}">Recibir</a>
+                  {% endif %}
+                  {% if practica.estado == "en_revision" and perms.practicas.resolver_practica %}
+                    <a class="btn btn-sm btn-primary" href="{% url 'practicas:postulacion_resolver' practica.pk %}">Resolver</a>
+                  {% endif %}
+                  {% if practica.estado == "aprobada" and perms.practicas.recibir_practica %}
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'practicas:carta_enviar' practica.pk %}">Enviar carta</a>
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'practicas:inicio_autorizar' practica.pk %}">Autorizar inicio</a>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="text-muted">No hay postulaciones para mostrar.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

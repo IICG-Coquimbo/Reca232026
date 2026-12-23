@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Postulacion de {{ practica.estudiante.get_full_name|default:practica.estudiante.username }}</h1>
+    <p class="text-muted mb-0">Estado actual: <span class="badge bg-primary">{{ practica.get_estado_display }}</span></p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'practicas:postulacion_list' %}">Volver a postulaciones</a>
+    {% if practica.estado == "enviada" and perms.practicas.recibir_practica %}
+      <a class="btn btn-sm btn-primary" href="{% url 'practicas:postulacion_recibir' practica.pk %}">Recibir</a>
+    {% endif %}
+    {% if practica.estado == "en_revision" and perms.practicas.resolver_practica %}
+      <a class="btn btn-sm btn-primary" href="{% url 'practicas:postulacion_resolver' practica.pk %}">Resolver</a>
+    {% endif %}
+    {% if practica.estado == "aprobada" and perms.practicas.recibir_practica %}
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'practicas:carta_enviar' practica.pk %}">Enviar carta</a>
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'practicas:inicio_autorizar' practica.pk %}">Autorizar inicio</a>
+    {% endif %}
+  </div>
+</div>
+
+{% include "practicas/_detalle_practica.html" %}
+{% endblock %}

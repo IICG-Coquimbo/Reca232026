@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Cierre de practicas</h1>
+    <p class="text-muted mb-0">Practicas desde el termino notificado hasta su cierre.</p>
+  </div>
+  {% if perms.practicas.gestionar_cierre %}
+    <a class="btn btn-primary" href="{% url 'practicas:plazos_procesar' %}">Procesar plazos</a>
+  {% endif %}
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Estudiante</th>
+            <th>Empresa</th>
+            <th>Estado</th>
+            <th>Termino</th>
+            <th>Informe</th>
+            <th>Encuesta</th>
+            <th>Supervisor</th>
+            <th>Banner</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for practica in object_list %}
+            <tr>
+              <td>{{ practica.estudiante.get_full_name|default:practica.estudiante.username }}</td>
+              <td>{{ practica.empresa.nombre }}</td>
+              <td><span class="badge bg-primary">{{ practica.get_estado_display }}</span></td>
+              <td>
+                {% if practica.fecha_termino %}{{ practica.fecha_termino|date:"d-m-Y" }}{% else %}-{% endif %}
+                {% if practica.fecha_aviso_termino %}<br><span class="small text-muted">Aviso: {{ practica.fecha_aviso_termino|date:"d-m-Y" }}</span>{% endif %}
+              </td>
+              <td>{% if practica.fecha_entrega_informe %}{{ practica.fecha_entrega_informe|date:"d-m-Y" }}{% else %}-{% endif %}</td>
+              <td>{% if practica.encuesta_respondida %}Respondida{% else %}Pendiente{% endif %}</td>
+              <td>
+                {% if practica.supervisor_respondido %}Respondida{% elif practica.supervisor_solicitado %}Solicitada{% else %}Sin solicitar{% endif %}
+              </td>
+              <td>{% if practica.registrada_en_banner %}Registrada{% else %}No registrada{% endif %}</td>
+              <td>
+                <div class="d-flex flex-wrap gap-1">
+                  {% if practica.estado == "termino_notificado" and perms.practicas.gestionar_cierre %}
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'practicas:constancia_enviar' practica.pk %}">Constancia</a>
+                  {% endif %}
+                  {% if not practica.encuesta_respondida and perms.practicas.gestionar_cierre %}
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'practicas:encuesta_registrar' practica.pk %}">Encuesta</a>
+                  {% endif %}
+                  {% if not practica.supervisor_solicitado and perms.practicas.gestionar_cierre %}
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'practicas:supervisor_solicitar' practica.pk %}">Solicitar supervisor</a>
+                  {% endif %}
+                  {% if practica.estado == "informe_recibido" and not practica.recepcion_formalizada and perms.practicas.gestionar_cierre %}
+                    <a class="btn btn-sm btn-primary" href="{% url 'practicas:recepcion_formalizar' practica.pk %}">Formalizar</a>
+                  {% endif %}
+                  {% if practica.estado == "finalizada" and not practica.registrada_en_banner and perms.practicas.gestionar_cierre %}
+                    <a class="btn btn-sm btn-primary" href="{% url 'practicas:banner_registrar' practica.pk %}">Registrar Banner</a>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="9" class="text-muted">No hay practicas en etapa de cierre.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

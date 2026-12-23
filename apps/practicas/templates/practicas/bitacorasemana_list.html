@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Bitacora semanal</h1>
+    <p class="text-muted mb-0">Registro de horas, actividades, herramientas, dificultades, soluciones y resultados.</p>
+  </div>
+  {% if practica_actual and perms.practicas.add_practica %}
+    <a class="btn btn-primary" href="{% url 'practicas:bitacora_create' %}">Nueva bitacora</a>
+  {% endif %}
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Semana</th>
+            <th>Fecha de inicio</th>
+            <th>Horas</th>
+            <th>Actividades</th>
+            <th>Empresa</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for bitacora in object_list %}
+            <tr>
+              <td>{{ bitacora.semana }}</td>
+              <td>{{ bitacora.fecha_inicio_semana|date:"d-m-Y" }}</td>
+              <td>{{ bitacora.horas }}</td>
+              <td>{{ bitacora.actividades|truncatechars:80 }}</td>
+              <td>{{ bitacora.practica.empresa.nombre }}</td>
+              <td>
+                {% if perms.practicas.add_practica %}
+                  <a class="btn btn-sm btn-outline-primary" href="{% url 'practicas:bitacora_update' bitacora.pk %}">Editar</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="text-muted">Aun no hay registros de bitacora.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

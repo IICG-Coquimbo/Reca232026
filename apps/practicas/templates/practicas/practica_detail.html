@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if not practica %}
+  <div class="mb-4">
+    <h1 class="h3">Mi practica</h1>
+    <p class="text-muted mb-0">Aun no tienes una practica registrada.</p>
+  </div>
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="h5">Comenzar mi practica</h2>
+      <p>Importa el Formulario de Inscripcion en Word para cargar tus datos, la empresa y el supervisor. Luego podras revisar y completar la informacion.</p>
+      {% if perms.practicas.add_practica %}
+        <a class="btn btn-primary" href="{% url 'practicas:formulario_importar' %}">Importar formulario Word</a>
+      {% endif %}
+    </div>
+  </div>
+{% else %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h1 class="h3 mb-1">Mi practica</h1>
+      <p class="text-muted mb-0">Estado actual: <span class="badge bg-primary">{{ practica.get_estado_display }}</span></p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      {% if puede_editar and perms.practicas.change_practica %}
+        <a class="btn btn-primary btn-sm" href="{% url 'practicas:practica_editar' practica.pk %}">Editar datos</a>
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'practicas:empresa_editar' practica.pk %}">Empresa y supervisor</a>
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'practicas:plan_importar' practica.pk %}">Importar plan</a>
+      {% endif %}
+      {% if puede_operar and perms.practicas.change_practica %}
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'practicas:documento_subir' practica.pk %}">Adjuntar documento</a>
+      {% endif %}
+      {% if puede_bitacora and perms.practicas.add_practica %}
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'practicas:bitacora_list' %}">Bitacora</a>
+      {% endif %}
+      {% if puede_notificar_termino and perms.practicas.change_practica %}
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'practicas:termino_notificar' practica.pk %}">Notificar termino</a>
+      {% endif %}
+      {% if puede_enviar and perms.practicas.change_practica %}
+        <a class="btn btn-success btn-sm" href="{% url 'practicas:postulacion_enviar' practica.pk %}">Enviar postulacion</a>
+      {% endif %}
+      {% if puede_entregar_informe and perms.practicas.change_practica %}
+        <a class="btn btn-primary btn-sm" href="{% url 'practicas:informe_entregar' practica.pk %}">Entregar informe</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% include "practicas/_detalle_practica.html" %}
+{% endif %}
+{% endblock %}

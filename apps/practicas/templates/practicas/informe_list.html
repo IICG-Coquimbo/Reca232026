@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-3">
+  <h1 class="h3 mb-1">Informes habilitados para evaluacion</h1>
+  <p class="text-muted mb-0">Practicas con recepcion formalizada y evaluacion del supervisor aprobada.</p>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Estudiante</th>
+            <th>Empresa</th>
+            <th>Docente</th>
+            <th>Estado</th>
+            <th>Recepcion formalizada</th>
+            <th>Nota supervisor</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for practica in object_list %}
+            <tr>
+              <td>{{ practica.estudiante.get_full_name|default:practica.estudiante.username }}</td>
+              <td>{{ practica.empresa.nombre }}</td>
+              <td>
+                {% if practica.docente %}{{ practica.docente.get_full_name|default:practica.docente.username }}{% else %}Sin asignar{% endif %}
+              </td>
+              <td><span class="badge bg-primary">{{ practica.get_estado_display }}</span></td>
+              <td>{% if practica.recepcion_formalizada %}Si{% else %}No{% endif %}</td>
+              <td>{{ practica.supervisor_nota|floatformat:"1"|default:"-" }}</td>
+              <td>
+                {% if practica.estado == "informe_recibido" and not practica.docente_id and perms.practicas.asignar_docente %}
+                  <a class="btn btn-sm btn-primary" href="{% url 'practicas:docente_asignar' practica.pk %}">Asignar docente</a>
+                {% elif practica.docente_id %}
+                  <span class="text-muted small">Docente asignado</span>
+                {% else %}
+                  <span class="text-muted small">En evaluacion</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="text-muted">No hay informes habilitados para mostrar.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

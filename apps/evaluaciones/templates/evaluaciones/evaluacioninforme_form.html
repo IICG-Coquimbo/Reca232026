@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Evaluacion del informe</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'evaluaciones:evaluacion_list' %}">Volver a mis evaluaciones</a>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-body py-2">
+    <strong>Practica:</strong> {{ evaluacion.practica }}
+    <span class="text-muted">|</span>
+    <strong>Estudiante:</strong> {{ evaluacion.practica.estudiante }}
+    <span class="text-muted">|</span>
+    <strong>Empresa:</strong> {{ evaluacion.practica.empresa }}
+    <span class="text-muted">|</span>
+    <strong>Numero de evaluacion:</strong> {{ evaluacion.numero }}
+    <span class="text-muted">|</span>
+    <strong>Rubrica:</strong> {{ evaluacion.rubrica.nombre }}
+    <span class="text-muted">|</span>
+    <strong>Estado:</strong> {{ evaluacion.get_estado_display }}
+  </div>
+</div>
+
+{% if evaluacion.estado == "enviada" %}
+  <div class="alert alert-success" role="status">
+    <strong>Evaluacion enviada.</strong>
+    Nota: {{ evaluacion.nota|floatformat:"1" }}
+    <span class="text-muted">|</span>
+    Porcentaje: {{ evaluacion.porcentaje|floatformat:"1" }}%
+    {% if evaluacion.enviada_en %}
+      <span class="text-muted">|</span>
+      Enviada: {{ evaluacion.enviada_en|date:"d-m-Y" }}
+    {% endif %}
+  </div>
+{% endif %}
+
+{% if form.non_field_errors %}
+  <div class="alert alert-danger" role="alert">
+    {{ form.non_field_errors }}
+  </div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <fieldset {% if not puede_editar %}disabled{% endif %}>
+    {% for seccion in secciones_form %}
+      <div class="card shadow-sm mb-3">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <strong>{{ seccion.seccion.orden }}. {{ seccion.seccion.tipo }}</strong>
+          <span class="text-muted">Ponderacion: {{ seccion.seccion.ponderacion|floatformat:"2" }}</span>
+        </div>
+        <div class="card-body">
+          {% for item in seccion.indicadores %}
+            <div class="mb-4">
+              <div class="fw-semibold mb-1">{{ item.indicador.indicador }}</div>
+              {% if item.indicador.criterio %}
+                <div class="form-text mb-2">{{ item.indicador.criterio }}</div>
+              {% endif %}
+              <div class="border rounded p-2">
+                {{ item.campo }}
+              </div>
+              {% for error in item.campo.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% empty %}
+            <p class="text-muted mb-0">Esta seccion no tiene indicadores.</p>
+          {% endfor %}
+        </div>
+      </div>
+    {% empty %}
+      <div class="alert alert-warning" role="alert">
+        La rubrica de esta evaluacion no tiene secciones cargadas.
+      </div>
+    {% endfor %}
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <label class="form-label" for="{{ form.observaciones.id_for_label }}">
+          {{ form.observaciones.label }}{% if form.observaciones.field.required %} *{% endif %}
+        </label>
+        {{ form.observaciones }}
+        {% if form.observaciones.help_text %}
+          <div class="form-text">{{ form.observaciones.help_text }}</div>
+        {% endif %}
+        {% for error in form.observaciones.errors %}
+          <div class="text-danger small">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </fieldset>
+
+  {% if puede_editar %}
+    <div class="d-flex flex-wrap gap-2">
+      <button type="submit" name="accion" value="guardar" class="btn btn-outline-primary">Guardar borrador</button>
+      <button type="submit" name="accion" value="enviar" class="btn btn-primary">Enviar evaluacion</button>
+      <a class="btn btn-outline-secondary" href="{% url 'evaluaciones:evaluacion_list' %}">Cancelar</a>
+    </div>
+  {% else %}
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-secondary" href="{% url 'evaluaciones:evaluacion_list' %}">Volver a mis evaluaciones</a>
+    </div>
+  {% endif %}
+</form>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">{{ rubrica.nombre }}</h1>
+  <div class="d-flex flex-wrap gap-2">
+    {% if puede_gestionar and not rubrica.activa %}
+      <a class="btn btn-success" href="{% url 'evaluaciones:rubrica_activar' rubrica.pk %}">Activar rubrica</a>
+    {% endif %}
+    <a class="btn btn-outline-secondary" href="{% url 'evaluaciones:rubrica_list' %}">Volver a rubricas</a>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <p class="mb-1"><strong>Carrera:</strong> {{ rubrica.carrera|default:"-" }}</p>
+        <p class="mb-1"><strong>Exigencia:</strong> {{ rubrica.exigencia|floatformat:"2" }}</p>
+        <p class="mb-1">
+          <strong>Estado:</strong>
+          {% if rubrica.activa %}
+            <span class="badge text-bg-success">Activa</span>
+          {% else %}
+            <span class="badge text-bg-secondary">Inactiva</span>
+          {% endif %}
+        </p>
+      </div>
+      <div class="col-md-6">
+        <p class="mb-1"><strong>Archivo:</strong> {{ rubrica.archivo.name }}</p>
+        <p class="mb-1"><strong>Creada:</strong> {{ rubrica.creada|date:"d-m-Y" }}</p>
+        <p class="mb-1"><strong>Creada por:</strong> {{ rubrica.creada_por|default:"-" }}</p>
+      </div>
+    </div>
+    {% if rubrica.resultados_aprendizaje %}
+      <hr>
+      <p class="mb-0"><strong>Resultados de aprendizaje:</strong> {{ rubrica.resultados_aprendizaje }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<h2 class="h4 mb-3">Secciones e indicadores</h2>
+
+{% for item in secciones %}
+  <div class="card shadow-sm mb-4">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <strong>{{ item.seccion.orden }}. {{ item.seccion.tipo }}</strong>
+      <span class="text-muted">Ponderacion: {{ item.seccion.ponderacion|floatformat:"2" }}</span>
+    </div>
+    <div class="card-body">
+      {% for indicador in item.indicadores %}
+        <div class="border rounded p-3 mb-3">
+          <h3 class="h5">{{ indicador.orden }}. {{ indicador.indicador }}</h3>
+          {% if indicador.resultado_aprendizaje %}
+            <p class="mb-1"><strong>Resultado de aprendizaje:</strong> {{ indicador.resultado_aprendizaje }}</p>
+          {% endif %}
+          {% if indicador.apartado %}
+            <p class="mb-1"><strong>Apartado:</strong> {{ indicador.apartado }}</p>
+          {% endif %}
+          {% if indicador.criterio %}
+            <p class="mb-2"><strong>Criterio:</strong> {{ indicador.criterio }}</p>
+          {% endif %}
+          <div class="row g-2">
+            <div class="col-md-4">
+              <div class="border rounded p-2 h-100">
+                <strong>0 puntos</strong>
+                <p class="mb-0">{{ indicador.descripcion_0 }}</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border rounded p-2 h-100">
+                <strong>1 punto</strong>
+                <p class="mb-0">{{ indicador.descripcion_1 }}</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border rounded p-2 h-100">
+                <strong>2 puntos</strong>
+                <p class="mb-0">{{ indicador.descripcion_2 }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted mb-0">Esta seccion no tiene indicadores.</p>
+      {% endfor %}
+    </div>
+  </div>
+{% empty %}
+  <div class="alert alert-info" role="status">
+    Esta rubrica no tiene secciones cargadas.
+  </div>
+{% endfor %}
+{% endblock %}

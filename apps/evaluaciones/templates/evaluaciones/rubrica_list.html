@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Rubricas</h1>
+  {% if perms.practicas.gestionar_rubrica %}
+    <a class="btn btn-primary" href="{% url 'evaluaciones:rubrica_subir' %}">Subir rubrica</a>
+  {% endif %}
+</div>
+
+{% if object_list %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Carrera</th>
+          <th>Exigencia</th>
+          <th>Secciones</th>
+          <th>Indicadores</th>
+          <th>Estado</th>
+          <th>Creada</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rubrica in object_list %}
+          <tr>
+            <td>{{ rubrica.nombre }}</td>
+            <td>{{ rubrica.carrera|default:"-" }}</td>
+            <td>{{ rubrica.exigencia|floatformat:"2" }}</td>
+            <td>{{ rubrica.total_secciones }}</td>
+            <td>{{ rubrica.total_indicadores }}</td>
+            <td>
+              {% if rubrica.activa %}
+                <span class="badge text-bg-success">Activa</span>
+              {% else %}
+                <span class="badge text-bg-secondary">Inactiva</span>
+              {% endif %}
+            </td>
+            <td>{{ rubrica.creada|date:"d-m-Y" }}</td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'evaluaciones:rubrica_detail' rubrica.pk %}">Ver</a>
+                {% if perms.practicas.gestionar_rubrica and not rubrica.activa %}
+                  <a class="btn btn-sm btn-outline-success" href="{% url 'evaluaciones:rubrica_activar' rubrica.pk %}">Activar</a>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="alert alert-info" role="status">
+    Aun no hay rubricas cargadas.
+  </div>
+{% endif %}
+{% endblock %}

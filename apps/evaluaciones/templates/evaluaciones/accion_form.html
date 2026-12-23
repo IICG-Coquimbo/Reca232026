@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h1 class="h3 mb-0">{{ titulo }}</h1>
+      {% if perms.practicas.gestionar_rubrica %}
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'evaluaciones:rubrica_list' %}">Rubricas</a>
+      {% endif %}
+    </div>
+
+    {% if descripcion %}
+      <p class="text-muted">{{ descripcion }}</p>
+    {% endif %}
+
+    {% if rubrica %}
+      <div class="card shadow-sm mb-3">
+        <div class="card-body py-2">
+          <strong>Rubrica:</strong> {{ rubrica.nombre }}
+          <span class="text-muted">|</span>
+          <strong>Exigencia:</strong> {{ rubrica.exigencia|floatformat:"2" }}
+          <span class="text-muted">|</span>
+          <strong>Estado:</strong>
+          {% if rubrica.activa %}Activa{% else %}Inactiva{% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if evaluacion %}
+      <div class="card shadow-sm mb-3">
+        <div class="card-body py-2">
+          <strong>Practica:</strong> {{ evaluacion.practica }}
+          <span class="text-muted">|</span>
+          <strong>Estudiante:</strong> {{ evaluacion.practica.estudiante }}
+          <span class="text-muted">|</span>
+          <strong>Empresa:</strong> {{ evaluacion.practica.empresa }}
+          <span class="text-muted">|</span>
+          <strong>Supervisor:</strong> {{ evaluacion.practica.supervisor }}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if enviada %}
+      <div class="alert alert-success" role="status">
+        La evaluacion del supervisor fue registrada correctamente. Gracias.
+      </div>
+    {% endif %}
+
+    {% if formulario_disponible %}
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% include "parciales/form_campos.html" %}
+            <div class="d-flex flex-wrap gap-2">
+              <button type="submit" class="btn btn-primary">{{ texto_boton|default:"Confirmar" }}</button>
+              {% if cancel_url %}
+                <a class="btn btn-outline-secondary" href="{{ cancel_url }}">Cancelar</a>
+              {% endif %}
+            </div>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <div class="alert alert-warning" role="alert">
+        Este enlace de evaluacion ya fue utilizado.
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

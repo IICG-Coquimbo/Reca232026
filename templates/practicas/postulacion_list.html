@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Postulaciones - Practicas IICG{% endblock %}
+{% block content %}
+<div class="row mb-3">
+  <div class="col-12">
+    <h2>Postulaciones</h2>
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Estudiante</th>
+        <th>Empresa</th>
+        <th>Estado</th>
+        <th>Recepción</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in practicas %}
+      <tr>
+        <td>{{ p.estudiante.get_full_name|default:p.estudiante.username }}</td>
+        <td>{{ p.empresa.nombre }}</td>
+        <td><span class="badge bg-primary">{{ p.get_estado_display }}</span></td>
+        <td>{% if p.fecha_recepcion %}{{ p.fecha_recepcion|date:"d-m-Y" }}{% else %}—{% endif %}</td>
+        <td>
+          <a href="{% url 'practicas:practica_detail' %}" class="btn btn-sm btn-outline-primary">Ver</a>
+          {% url 'practicas:postulacion_recibir' p.pk as url_recibir %}
+          {% if perms.practicas.recibir_practica and url_recibir %}
+          <a href="{{ url_recibir }}" class="btn btn-sm btn-outline-primary">Recibir</a>
+          {% endif %}
+          {% url 'practicas:postulacion_resolver' p.pk as url_resolver %}
+          {% if perms.practicas.resolver_practica and url_resolver %}
+          <a href="{{ url_resolver }}" class="btn btn-sm btn-outline-primary">Resolver</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No hay postulaciones.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

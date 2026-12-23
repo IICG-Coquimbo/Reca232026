@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Cierre - Practicas IICG{% endblock %}
+{% block content %}
+<div class="row mb-3">
+  <div class="col-12">
+    <h2>Cierre de prácticas</h2>
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Estudiante</th>
+        <th>Empresa</th>
+        <th>Estado</th>
+        <th>Término notificado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in practicas %}
+      <tr>
+        <td>{{ p.estudiante.get_full_name|default:p.estudiante.username }}</td>
+        <td>{{ p.empresa.nombre }}</td>
+        <td><span class="badge bg-primary">{{ p.get_estado_display }}</span></td>
+        <td>{% if p.fecha_aviso_termino %}{{ p.fecha_aviso_termino|date:"d-m-Y" }}{% else %}—{% endif %}</td>
+        <td>
+          {% url 'practicas:constancia_enviar' p.pk as url_constancia %}
+          {% if perms.practicas.gestionar_cierre and url_constancia %}
+          <a href="{{ url_constancia }}" class="btn btn-sm btn-outline-primary">Constancia</a>
+          {% endif %}
+          {% url 'practicas:encuesta_registrar' p.pk as url_encuesta %}
+          {% if perms.practicas.gestionar_cierre and url_encuesta %}
+          <a href="{{ url_encuesta }}" class="btn btn-sm btn-outline-primary">Encuesta</a>
+          {% endif %}
+          {% url 'practicas:supervisor_solicitar' p.pk as url_supervisor %}
+          {% if perms.practicas.gestionar_cierre and url_supervisor %}
+          <a href="{{ url_supervisor }}" class="btn btn-sm btn-outline-primary">Solicitar supervisor</a>
+          {% endif %}
+          {% url 'practicas:recepcion_formalizar' p.pk as url_formalizar %}
+          {% if perms.practicas.gestionar_cierre and url_formalizar %}
+          <a href="{{ url_formalizar }}" class="btn btn-sm btn-outline-primary">Formalizar recepción</a>
+          {% endif %}
+          {% url 'practicas:banner_registrar' p.pk as url_banner %}
+          {% if perms.practicas.gestionar_cierre and url_banner %}
+          <a href="{{ url_banner }}" class="btn btn-sm btn-outline-primary">Banner</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No hay prácticas en cierre.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

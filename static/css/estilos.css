@@ -1,0 +1,53 @@
+/* Practicas IICG - Ajustes de color propios sobre Bootstrap 5 CDN */
+:root {
+  --color-primario: #1F4E79;
+  --color-secundario: #12304D;
+  --color-acento: #E8A33D;
+  --color-fondo: #F4F7FA;
+  --color-texto: #1F2933;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+a {
+  color: var(--color-primario);
+}
+
+.navbar {
+  background-color: var(--color-primario);
+}
+
+.navbar-brand,
+.nav-link {
+  color: #ffffff !important;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-primary {
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-secundario);
+  border-color: var(--color-secundario);
+}
+
+.footer {
+  background-color: var(--color-secundario);
+  color: #ffffff;
+}
+
+.footer a {
+  color: #ffffff;
+}

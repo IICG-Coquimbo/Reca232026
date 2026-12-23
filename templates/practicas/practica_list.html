@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Prácticas - Practicas IICG{% endblock %}
+{% block content %}
+<div class="row mb-3">
+  <div class="col-12">
+    <h2>Prácticas</h2>
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Estudiante</th>
+        <th>Empresa</th>
+        <th>Proceso</th>
+        <th>Estado</th>
+        <th>Fecha creación</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in practicas %}
+      <tr>
+        <td>{{ p.estudiante.get_full_name|default:p.estudiante.username }}</td>
+        <td>{{ p.empresa.nombre }}</td>
+        <td>{{ p.proceso.nombre }}</td>
+        <td><span class="badge bg-primary">{{ p.get_estado_display }}</span></td>
+        <td>{{ p.creada|date:"d-m-Y" }}</td>
+        <td>
+          {% if perms.practicas.change_practica %}
+          <a href="{% url 'practicas:practica_editar' p.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No hay prácticas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
